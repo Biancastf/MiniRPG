@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simulador de RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Criador de Personagem</h1>
+
+    <div class="main-container">
+        <!-- Formulário de criação -->
+        <div class="form-box">
+            <button class="random-btn" onclick="modoAleatorio()">Modo Aleatório 🤪</button>
+            <label>Nome:</label>
+            <input type="text" id="nome">
+
+            <label>Raça:</label>
+            <select id="raca">
+                <option value="Humano">Humano</option>
+                <option value="Elfo">Elfo</option>
+                <option value="Orc">Orc</option>
+                <option value="Fada">Fada</option>
+                <option value="Híbrido">Híbrido</option>
+                <option value="Channer">Channer</option>
+            </select>
+
+            <label>Classe:</label>
+            <select id="classe">
+                <option value="Guerreiro">Guerreiro</option>
+                <option value="Mago">Mago</option>
+                <option value="Ladino">Ladino</option>
+                <option value="Clérigo">Clérigo</option>
+                <option value="Conjurador">Conjurador</option>
+                <option value="Tanque">Tanque</option>
+                <option value="Anão">Anão</option>
+            </select>
+
+            <label>Arma inicial:</label>
+            <select id="arma">
+                <option value="Espada curta">Espada curta</option>
+                <option value="Cajado de madeira">Cajado de madeira</option>
+                <option value="Adaga enferrujada">Adaga enferrujada</option>
+                <option value="Livro antigo">Livro antigo</option>
+                <option value="Porrete de osso">Porrete de osso</option>
+                <option value="Computador">Computador</option>
+            </select>
+
+            <label>Pontos para distribuir: <span id="pontos-restantes">15</span></label>
+
+            <label>Força:</label>
+            <input type="number" id="forca" value="0" min="-15" max="15">
+            <label>Destreza:</label>
+            <input type="number" id="destreza" value="0" min="-15" max="15">
+            <label>Moral:</label>
+            <input type="number" id="moral" value="0" min="-15" max="15">
+            <label>Inteligência:</label>
+            <input type="number" id="inteligencia" value="0" min="-15" max="15">
+            <label>Sabedoria:</label>
+            <input type="number" id="sabedoria" value="0" min="-15" max="15">
+            <label>Carisma:</label>
+            <input type="number" id="carisma" value="0" min="-15" max="15">
+
+            <button onclick="criarPersonagem()">Criar Personagem</button>
+        </div>
+
+        <!-- Ficha do personagem -->
+        <div class="ficha-box">
+            <h2>Ficha do Personagem:</h2>
+            <pre id="ficha">Preencha os campos e clique em 
+"Criar Personagem" para ver sua ficha aqui.</pre>
+        </div>
+    </div>
+
+    <!-- Sistema de Dados, Ações e Inimigo lado a lado -->
+    <div class="flex-row">
+        <div id="dados">
+            <h2>Sistema de Dados</h2>
+            <button onclick="rolarDadoSimples(4)">D4</button>
+            <button onclick="rolarDadoSimples(6)">D6</button>
+            <button onclick="rolarDadoSimples(8)">D8</button>
+            <button onclick="rolarDadoSimples(10)">D10</button>
+            <button onclick="rolarDadoSimples(12)">D12</button>
+            <button onclick="rolarDadoSimples(20)">D20</button>
+            <button onclick="rolarDadoSimples(100)">D100</button>
+            <div id="resultado-dado"></div>
+        </div>
+        <div id="acoes">
+            <h2>🧙‍♂️ Ações Básicas</h2>
+            <button onclick="acaoBasica('atacar')">Atacar</button>
+            <button onclick="acaoBasica('magia')">Usar Magia</button>
+            <button onclick="acaoBasica('furtividade')">Furtividade</button>
+            <button onclick="acaoBasica('npc')">Falar com NPC</button>
+            <div id="resultado-acao"></div>
+        </div>
+        <div id="inimigo-box">
+            <h2>🐉 Inimigo</h2>
+            <button onclick="criarInimigo()">Novo Inimigo</button>
+            <pre id="inimigo-ficha"></pre>
+            <button onclick="lutar()" id="lutar-btn">Lutar!</button>
+            <div id="resultado-luta"></div>
+        </div>
+    </div>
+
+    <script src="rpg.js"></script>
+</body>
+
+</html>

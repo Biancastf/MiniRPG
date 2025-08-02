@@ -1,0 +1,265 @@
+/* Fundo medieval escuro estilizado */
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #2d230a 0%, #22301a 40%, #1a2230 80%, #232323 100%);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #e6e6e6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+
+/* Container principal com flex para inputs e ficha lado a lado */
+
+.main-container {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    margin-top: 32px;
+    margin-bottom: 24px;
+    width: 90vw;
+    max-width: 1100px;
+    justify-content: center;
+}
+
+
+/* Caixa de inputs */
+
+.form-box {
+    background: rgba(20, 20, 20, 0.98);
+    border: 2px solid #bfa046;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(32, 64, 32, 0.28);
+    padding: 32px 36px;
+    min-width: 320px;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-box label {
+    color: #bfa046;
+    font-weight: bold;
+    margin-bottom: 2px;
+    margin-top: 6px;
+}
+
+.form-box input,
+.form-box select {
+    background: #232323;
+    color: #e6e6e6;
+    border: 1px solid #bfa046;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    font-size: 1em;
+    width: 100%;
+    text-align: center;
+}
+
+.form-box button,
+.random-btn {
+    background: linear-gradient(90deg, #bfa046 0%, #345a8a 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #23232344;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 12px;
+}
+
+.form-box button:hover,
+.random-btn:hover {
+    background: linear-gradient(90deg, #345a8a 0%, #bfa046 100%);
+    transform: scale(1.05);
+}
+
+
+/* Ficha do personagem */
+
+.ficha-box {
+    background: rgba(20, 20, 20, 0.98);
+    border: 2px solid #bfa046;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(32, 64, 32, 0.28);
+    padding: 32px 36px;
+    min-width: 320px;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+pre#ficha {
+    background: #232323cc;
+    border: 1px solid #bfa046;
+    border-radius: 8px;
+    padding: 16px;
+    color: #e6c76b;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.95em;
+    margin-top: 0;
+    width: 100%;
+    text-align: left;
+    min-height: 320px;
+    box-sizing: border-box;
+    transition: background 0.3s;
+}
+
+pre#ficha.efeito {
+    background: #345a8a;
+    color: #fff;
+    animation: fichaGlow 0.7s;
+}
+
+@keyframes fichaGlow {
+    0% {
+        box-shadow: 0 0 0px #bfa046;
+    }
+    50% {
+        box-shadow: 0 0 24px #bfa046;
+    }
+    100% {
+        box-shadow: 0 0 0px #bfa046;
+    }
+}
+
+
+/* Títulos */
+
+h1,
+h2 {
+    color: #e6c76b;
+    text-shadow: 1px 1px 0 #4e6b3a, 2px 2px 4px #23232388;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    text-align: center;
+    margin-bottom: 8px;
+    margin-top: 18px;
+}
+
+
+/* Sistema de dados e ações lado a lado */
+
+.flex-row {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+#dados,
+#acoes,
+#inimigo-box {
+    background: rgba(20, 20, 20, 0.98);
+    border: 2px solid #bfa046;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(32, 64, 32, 0.28);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 220px;
+}
+
+#dados button,
+#acoes button,
+#inimigo-box button {
+    margin: 6px 0;
+    width: 140px;
+    background: linear-gradient(90deg, #bfa046 0%, #345a8a 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 0;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #23232344;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#dados button:hover,
+#acoes button:hover,
+#inimigo-box button:hover {
+    background: linear-gradient(90deg, #345a8a 0%, #bfa046 100%);
+    transform: scale(1.05);
+}
+
+#resultado-dado,
+#resultado-acao,
+#resultado-luta {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 1.2em;
+    min-height: 1.5em;
+    color: #fff;
+    background: #232323;
+    border-radius: 6px;
+    padding: 6px 0;
+    transition: background 0.3s, color 0.3s;
+}
+
+#resultado-luta.efeito {
+    background: #bfa046;
+    color: #232323;
+    animation: fichaGlow 0.7s;
+}
+
+#inimigo-box {
+    min-width: 260px;
+    margin-top: 12px;
+}
+
+#inimigo-ficha {
+    background: #232323cc;
+    border: 1px solid #bfa046;
+    border-radius: 8px;
+    padding: 12px;
+    color: #e6c76b;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.95em;
+    margin-top: 0;
+    width: 100%;
+    text-align: left;
+    min-height: 120px;
+    box-sizing: border-box;
+}
+
+.random-btn {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .main-container,
+    .flex-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+    .form-box,
+    .ficha-box,
+    #dados,
+    #acoes,
+    #inimigo-box {
+        min-width: 220px;
+        max-width: 98vw;
+        padding: 18px 8vw;
+    }
+    pre#ficha {
+        min-height: 180px;
+    }
+}
